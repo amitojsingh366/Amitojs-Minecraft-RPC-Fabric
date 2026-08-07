@@ -46,7 +46,11 @@ public class MinecraftRPCMod implements ModInitializer {
 
 			@Override
 			public void run() {
-				updatePresence();
+				try {
+					updatePresence();
+				} catch (Exception e) {
+					e.printStackTrace();
+				}
 			}
 		}, 5000, 5000);
 	}
